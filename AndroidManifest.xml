@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.hzos.shell">
+
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
+    <uses-feature android:name="android.software.home_screen" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <!-- Guards the hosted v71 panel services; see ui/hzos-panel-host. Only apps signed with the
+         HZOS Shell key can hold it. -->
+    <permission
+        android:name="org.hzos.permission.HOST_V71_PANEL"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="org.hzos.permission.HOST_V71_PANEL" />
+
+    <!-- v71's preference and focus services check these. Stock v71 defines them in
+         com.oculus.os.platform-res, which the GSI does not have. -->
+    <permission
+        android:name="com.oculus.permission.READ_SETTINGS"
+        android:protectionLevel="signature" />
+    <permission
+        android:name="com.oculus.permission.WRITE_SETTINGS"
+        android:protectionLevel="signature" />
+    <permission
+        android:name="com.oculus.permission.READ_FOCUS_STATE"
+        android:protectionLevel="signature" />
+
+    <!-- Granted only when the image installs HZOS Shell as a privileged app. -->
+    <uses-permission android:name="android.permission.MODIFY_DAY_NIGHT_MODE" />
+
+    <queries>
+        <package android:name="com.oculus.panelapp.library" />
+        <package android:name="com.oculus.panelapp.settings" />
+        <package android:name="com.oculus.systemux" />
+        <package android:name="com.oculus.store" />
+        <package android:name="com.oculus.browser" />
+        <package android:name="com.oculus.gallery" />
+        <package android:name="com.oculus.people" />
+        <package android:name="com.oculus.socialplatform" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="com.oculus.intent.category.VR" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_luminus_mark"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="false">
+        <activity
+            android:name=".ShellActivity"
+            android:configChanges="density|fontScale|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="adjustNothing|stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="org.hzos.shell.action.OPEN_ROUTE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- Hosted by com.hzos.flatxr on its OpenXR surface-backed VirtualDisplay (HZOS XR shell). Not a HOME. -->
+        <activity
+            android:name=".XrShellActivity"
+            android:configChanges="density|fontScale|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+            android:exported="true"
+            android:launchMode="standard"
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="adjustNothing|stateHidden" />
+        <service
+            android:name=".HzosNotificationListenerService"
+            android:exported="true"
+            android:label="@string/notification_listener_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <!-- Gaze pointer from the XR shell client (com.hzos.flatxr): Volume Down clicks at the head-tracked dot. -->
+        <receiver
+            android:name=".XrInputReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="org.hzos.shell.action.XR_POINTER" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
+
