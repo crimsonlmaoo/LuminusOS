@@ -1,0 +1,49 @@
+# Installed as /vendor/etc/ueventd.rc with HZOS_VENDOR_MODE=blobs only.
+#
+# UNVERIFIED: owners and modes follow other kona devices. Compare with the stock
+# /vendor/etc/ueventd.rc and /odm/etc/ueventd.rc before relying on them.
+
+firmware_directories /vendor/firmware_mnt/image/
+
+# Block devices
+/dev/block/bootdevice/by-name/modem     0640   root       system
+
+# Graphics
+/dev/ion                                0664   system     system
+/dev/kgsl-3d0                           0666   system     system
+/dev/dri/*                              0660   system     graphics
+
+# Camera, video
+/dev/cvp*                               0660   system     camera
+/dev/media*                             0660   system     camera
+/dev/v4l-subdev*                        0660   system     camera
+/dev/video*                             0660   system     camera
+
+# Audio
+/dev/snd/*                              0660   system     audio
+
+# DSP
+/dev/adsprpc-smd                        0664   system     system
+/dev/adsprpc-smd-secure                 0644   system     system
+
+# TrustZone
+/dev/qseecom                            0660   system     drmrpc
+/dev/smcinvoke                          0660   system     drmrpc
+/dev/0:0:0:49476                        0600   system     system
+
+# Bluetooth, Wi-Fi
+/dev/btpower                            0660   bluetooth  system
+/dev/ttyHS0                             0660   bluetooth  bluetooth
+/dev/wlan                               0660   wifi       wifi
+
+# Input injection
+/dev/uhid                               0660   uhid       uhid
+/dev/uinput                             0660   uhid       uhid
+
+# Syncboss MCU: IMU, controllers and camera sync. The node names come from
+# drivers/staging/oculus/mcu/syncboss in the kernel source.
+/dev/syncboss0                          0660   system     system
+/dev/syncboss_control0                  0660   system     system
+/dev/syncboss_directchannel0            0660   system     system
+/dev/syncboss_powerstate0               0660   system     system
+/dev/syncboss_stream0                   0660   system     system

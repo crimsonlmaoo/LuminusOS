@@ -1,0 +1,4 @@
+# One exact entry per alias in horizon/config/service-aliases.conf, which is empty
+# for now. Example:
+#
+# oculus.internal.example.IService/compat    u:object_r:horizoncompat_alias_service:s0

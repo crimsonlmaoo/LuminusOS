@@ -1,0 +1,14 @@
+# HorizonCompat daemons (horizon/), started from system_ext.
+type horizoncompat, domain, coredomain;
+type horizoncompat_exec, exec_type, system_file_type, file_type;
+
+init_daemon_domain(horizoncompat)
+
+binder_use(horizoncompat)
+
+# Aliases registered by horizoncompat-aliasd. Every alias needs its own exact
+# entry in service_contexts; never label a whole oculus.internal.* prefix.
+add_service(horizoncompat, horizoncompat_alias_service)
+
+# TODO: service_manager find and binder_call rules for the stock publishers. They
+# depend on the types in the stock vendor policy, which have not been read yet.

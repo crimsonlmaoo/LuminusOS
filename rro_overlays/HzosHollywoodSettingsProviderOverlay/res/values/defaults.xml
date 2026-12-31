@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The HZOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+
+    <!-- See HzosHollywoodFrameworksOverlay. -->
+    <bool name="def_accelerometer_rotation">false</bool>
+    <bool name="def_screen_brightness_automatic_mode">false</bool>
+
+    <!-- Only the controllers vibrate, not the headset. -->
+    <bool name="def_haptic_feedback">false</bool>
+
+    <!-- 5 minutes. There is no touchscreen to keep the display awake with. -->
+    <integer name="def_screen_off_timeout">300000</integer>
+
+</resources>
