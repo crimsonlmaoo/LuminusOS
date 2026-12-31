@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The HZOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<permissions>
+    <!-- Declared by the com.android.devicelock APEX. system_server only starts
+         DeviceLockService when the feature is available. -->
+    <unavailable-feature name="android.software.device_lock" />
+</permissions>

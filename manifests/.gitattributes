@@ -1,0 +1,2 @@
+# Run from WSL2, so it must not get CRLF line endings on Windows
+*.sh text eol=lf

@@ -1,0 +1,1 @@
+Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot '..\..\artifacts\hzos-testapps') -Filter 'hzos-*.apk' | Sort-Object Name | ForEach-Object { Write-Host "Installing $($_.Name)"; & adb install -r -d --no-incremental $_.FullName; if ($LASTEXITCODE -ne 0) { throw "adb install failed: $($_.Name)" } }

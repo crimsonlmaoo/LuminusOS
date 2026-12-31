@@ -1,0 +1,20 @@
+{
+  "description": "HZOS DSU image on the stock vendor image",
+  "overlay": [
+    "common/vendor.cfg",
+    "common/services.cfg"
+  ],
+  "payload": {
+    "empty-vintf.xml": "profile:common/empty-vintf.xml",
+    "libmetalogshim.so": "build:libmetalogshim",
+    "plat_pub_versioned.cil": "donor:claude-vendor-plat-pub.cil",
+    "vendor_sepolicy.cil": "donor:claude-vendor-sepolicy.cil",
+    "libfmq.so": "donor:claude-libfmq-stock.so",
+    "trackingservice": "donor:claude-trackingservice-patched"
+  },
+  "cmdline_add": [
+    "enforcing=0",
+    "androidboot.selinux=permissive",
+    "audit=0"
+  ]
+}

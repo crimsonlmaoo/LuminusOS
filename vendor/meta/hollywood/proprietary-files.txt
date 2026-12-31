@@ -1,0 +1,109 @@
+# Proprietary files of Meta Quest 2 (hollywood)
+#
+# Paths are device paths without the leading slash. Shell wildcards are allowed.
+# Every section starts with a status line, which applies until the next empty
+# line:
+#
+#   VERIFIED    The legacy GSI port used this exact path on the headset, or the
+#               project documentation confirms it. extract-files.py fails if it is
+#               missing.
+#   UNVERIFIED  An educated guess. extract-files.py only reports it.
+#
+# This is a template: it has not been run against a real OTA yet. After the first
+# run, use "extract-files.py --dependencies" to complete the library sections,
+# replace the wildcards with the actual names and update the status lines.
+#
+# With HZOS_VENDOR_MODE=prebuilt (the default) the vendor and odm entries are not
+# installed one by one, because the stock images are used as a whole. The list
+# still documents what HZOS depends on.
+
+# Tracking
+# Status: VERIFIED
+odm/bin/trackingservice
+odm/etc/init/odm.trackingservice.rc
+system_ext/bin/trackinginterface_cli
+
+# Tracking - libraries
+# Status: UNVERIFIED
+odm/lib64/libhzos_trackinghost.meta.so
+system_ext/lib64/libheadtracker*.so
+
+# Sensors
+# Status: VERIFIED
+odm/bin/hw/vendor.oculus.hardware.sensors@1.0-service
+odm/etc/init/vendor.oculus.hardware.sensors@1.0-service.rc
+odm/etc/vintf/manifest/android.hardware.sensors@2.0-service.xml
+odm/lib64/libvrsensors-utils.so
+
+# Sensors - libraries
+# Status: UNVERIFIED
+odm/lib64/libdevicesensors.so
+odm/lib64/libvrsensors-hidlwrapper.so
+odm/lib64/vendor.oculus.hardware.sensors@*.so
+vendor/lib64/vendor.oculus.hardware.sensors@*.so
+
+# Sensors - debug tools
+# Status: VERIFIED
+odm/bin/display_tool
+odm/bin/syncboss_consumers_ctl
+odm/bin/vrsensorsctl
+odm/lib64/libovr_crashreporter_remote.so
+
+# Mixed reality system service
+# Status: VERIFIED
+system_ext/bin/mrsystemservice
+
+# Mixed reality system service - init and libraries
+# Status: UNVERIFIED
+system_ext/etc/init/*mrsystemservice*.rc
+system_ext/lib64/libmrsystem*.so
+
+# Calibration
+# Status: UNVERIFIED
+odm/bin/calibration_svr
+odm/etc/init/*calibration*.rc
+system_ext/bin/calibration_svr
+
+# Wi-Fi
+# Status: VERIFIED
+odm/etc/init/vendor.oculus.hardware.wifi@1.0-service.rc
+
+# Wi-Fi - HAL and firmware (QCA6390)
+# Status: UNVERIFIED
+odm/bin/hw/vendor.oculus.hardware.wifi@1.0-service
+odm/lib64/vendor.oculus.hardware.wifi@*.so
+vendor/etc/wifi/*
+vendor/firmware/qca6390/*
+
+# Graphics (Adreno 650)
+# Status: UNVERIFIED
+vendor/firmware/a650_*
+vendor/lib/egl/*
+vendor/lib/hw/vulkan.*.so
+vendor/lib64/egl/*
+vendor/lib64/hw/vulkan.*.so
+
+# Camera
+# Status: UNVERIFIED
+vendor/bin/hw/android.hardware.camera.provider@*
+vendor/etc/init/android.hardware.camera.provider@*.rc
+vendor/lib64/hw/camera.*.so
+
+# TrustZone, Keymaster and Gatekeeper. Used as is by the identity workstream.
+# Status: UNVERIFIED
+vendor/bin/qseecomd
+vendor/bin/hw/android.hardware.gatekeeper@*
+vendor/bin/hw/android.hardware.keymaster@*
+vendor/bin/hw/android.hardware.security.keymint*
+vendor/etc/init/*gatekeeper*.rc
+vendor/etc/init/*keym*.rc
+vendor/etc/init/*qseecom*.rc
+vendor/lib64/libQSEEComAPI.so
+vendor/lib64/libkeymaster*.so
+
+# Not listed on purpose:
+#   vendor/etc/init/hw/init.kona.rc
+#     Overrides surfaceflinger. HZOS_VENDOR_MODE=blobs uses the init files in
+#     device/meta/hollywood/rootdir instead.
+#   Horizon apps such as VrShell
+#     Collected by the apps and UI workstreams.

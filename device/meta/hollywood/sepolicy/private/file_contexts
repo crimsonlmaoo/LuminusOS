@@ -1,0 +1,3 @@
+# HorizonCompat
+/(system_ext|system/system_ext)/bin/horizoncompat-aliasd     u:object_r:horizoncompat_exec:s0
+/(system_ext|system/system_ext)/bin/horizoncompat-healthd    u:object_r:horizoncompat_exec:s0

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Defines the Oculus permissions VrDriver requests, so the v2.10 daemons' checks can succeed.
+     protectionLevel is signature: only packages signed with the GSI's own (public test) platform key get them. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.hzos.xr.permissions">
+@PERMISSIONS@
+    <application android:label="HZOS XR permissions" android:hasCode="false" />
+</manifest>

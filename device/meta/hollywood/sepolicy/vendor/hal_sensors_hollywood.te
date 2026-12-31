@@ -1,0 +1,10 @@
+type hal_sensors_hollywood, domain;
+type hal_sensors_hollywood_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_sensors_hollywood)
+hal_server_domain(hal_sensors_hollywood, hal_sensors)
+
+allow hal_sensors_hollywood syncboss_device:chr_file rw_file_perms;
+
+# TODO: hwservice types for vendor.oculus.hardware.sensors@1.0, once the interface
+# names are known from the stock VINTF manifest.

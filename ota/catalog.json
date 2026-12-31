@@ -1,0 +1,89 @@
+{
+    "schema_version":  1,
+    "device":  {
+                   "product":  "Meta Quest 2",
+                   "codename":  "hollywood",
+                   "soc":  "SM8250",
+                   "soc_codename":  "kona",
+                   "soc_marketing":  "Snapdragon XR2"
+               },
+    "archive":  {
+                    "name":  "Quest Firmware Archive",
+                    "index_url":  "https://cocaine.trade/Quest_2_firmware",
+                    "download_base_url":  "https://files.cocaine.trade/firmware/meta/Quest%202/",
+                    "observed_date":  "2026-12-29",
+                    "note":  "Community archive metadata, not an official Meta distribution endpoint. SHA-256 values are transcribed from its Quest 2 listing."
+                },
+    "entries":  [
+                    {
+                        "id":  "current-stock",
+                        "role":  "current-stock",
+                        "version":  "v2.10.0",
+                        "build_id":  "52371960014100150",
+                        "android_version":  "14",
+                        "fingerprint":  "oculus/hollywood/hollywood:14/UP1A.231005.007.A1/52371960014100150:user/abl_signing_keys:release,amss_signing_keys:release,release-keys",
+                        "url":  "https://files.cocaine.trade/firmware/meta/Quest%202/q2_52371960014100150.zip",
+                        "file_name":  "q2_52371960014100150.zip",
+                        "sha256":  "72b068e3c24651047b19eb92d6287632ded74813655accddab7e3e519b17b6d3",
+                        "size_bytes":  1101526960,
+                        "verification":  "archive-listing-verified",
+                        "notes":  [
+                                      "Exact stock build recorded for the local Quest 2 in src/fork.md; prefer this for matching current apps and vendor blobs.",
+                                      "Archive listing verifies version, Android version, fingerprint, URL and SHA-256. Size is filled only when HTTP metadata is obtainable.",
+                                      "The archive may contain later builds in this version family; current-stock names the known headset build, not the newest archive row."
+                                  ]
+                    },
+                    {
+                        "id":  "v70-target",
+                        "role":  "v70-target",
+                        "version":  "v70",
+                        "build_id":  null,
+                        "android_version":  null,
+                        "fingerprint":  null,
+                        "url":  null,
+                        "file_name":  null,
+                        "sha256":  null,
+                        "size_bytes":  null,
+                        "verification":  "not-found-for-hollywood",
+                        "notes":  [
+                                      "No Quest 2 (hollywood) v70 package is listed in the public Quest 2 archive; its numbered Quest 2 stable releases jump from v69 to v71.",
+                                      "Parent research confirms v70 shipped only for Quest 3/3S. Do not use another headset\u0027s package for hollywood.",
+                                      "The streamlined Navigator/Theater PTC article refers to Horizon OS 2.10 PTC (2026), not version 70. For that UI target compare v71 fallback with the current-stock v2.10.0 build."
+                                  ]
+                    },
+                    {
+                        "id":  "v71-fallback",
+                        "role":  "v71-fallback",
+                        "version":  "v71",
+                        "build_id":  "51203760112800150",
+                        "android_version":  "12",
+                        "fingerprint":  "oculus/hollywood/hollywood:12/SQ3A.220605.009.A1/51203760112800150:user/release-keys",
+                        "url":  "https://files.cocaine.trade/firmware/meta/Quest%202/q2_51203760112800150.zip",
+                        "file_name":  "q2_51203760112800150.zip",
+                        "sha256":  "157f6b99669d7e90ad8a14ba012d055a7d659c4c581119aba66c8d6b9334e82e",
+                        "size_bytes":  1078863990,
+                        "verification":  "archive-listing-verified",
+                        "notes":  [
+                                      "Newest archived Quest 2 release immediately after the skipped v70; recommended historical UI reference/fallback.",
+                                      "The archive listing verifies version, Android version, fingerprint, URL and SHA-256."
+                                  ]
+                    },
+                    {
+                        "id":  "v69-fallback",
+                        "role":  "v69-fallback",
+                        "version":  "v69",
+                        "build_id":  "51093690179300150",
+                        "android_version":  "12",
+                        "fingerprint":  "oculus/hollywood/hollywood:12/SQ3A.220605.009.A1/51093690179300150:user/release-keys",
+                        "url":  "https://files.cocaine.trade/firmware/meta/Quest%202/q2_51093690179300150.zip",
+                        "file_name":  "q2_51093690179300150.zip",
+                        "sha256":  "a2f0b8b13be6efcdebabad5c23277b6f524579309520afcf572eb9176e7c66ca",
+                        "size_bytes":  1070107878,
+                        "verification":  "archive-listing-verified",
+                        "notes":  [
+                                      "Optional pre-v70 baseline for UI/component comparisons.",
+                                      "The archive listing verifies version, Android version, fingerprint, URL and SHA-256."
+                                  ]
+                    }
+                ]
+}

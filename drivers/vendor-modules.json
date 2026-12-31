@@ -1,0 +1,638 @@
+{
+  "description": "Metadata-only staging/load manifest for authorized stock Quest 2 vendor modules; no module payloads are stored here.",
+  "destination_directory": "/vendor/lib/modules",
+  "modules": [
+    {
+      "depends": [
+        "apr_dlkm",
+        "q6_notifier_dlkm",
+        "q6_pdr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "destination": "/vendor/lib/modules/adsp_loader_dlkm.ko",
+      "filename": "adsp_loader_dlkm.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "apr_dlkm"
+      ],
+      "modules_dep_depends": [
+        "apr_dlkm",
+        "q6_notifier_dlkm",
+        "q6_pdr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "modules_load_position": 22,
+      "name": "adsp_loader_dlkm",
+      "role": "Qualcomm ADSP firmware/subsystem loader; internal audio dependency",
+      "sha256": "2ef422a498d1f7ae116beb8d4276e9b8a25b8c0cbee3d39b90fe50a3b65a7419",
+      "size_bytes": 16736,
+      "source_hint": "lib/modules/adsp_loader_dlkm.ko"
+    },
+    {
+      "depends": [
+        "q6_notifier_dlkm",
+        "q6_pdr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "destination": "/vendor/lib/modules/apr_dlkm.ko",
+      "filename": "apr_dlkm.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "q6_notifier_dlkm",
+        "snd_event_dlkm"
+      ],
+      "modules_dep_depends": [
+        "q6_notifier_dlkm",
+        "q6_pdr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "modules_load_position": 26,
+      "name": "apr_dlkm",
+      "role": "Qualcomm APR transport; internal audio dependency",
+      "sha256": "d6e9f087c950eb52347b5f889f9f35c30543f6be1c1307df16671981c036da72",
+      "size_bytes": 51616,
+      "source_hint": "lib/modules/apr_dlkm.ko"
+    },
+    {
+      "depends": [
+        "apr_dlkm",
+        "q6_dlkm",
+        "q6_notifier_dlkm",
+        "q6_pdr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "destination": "/vendor/lib/modules/audio_ext_clk_up_dlkm.ko",
+      "filename": "audio_ext_clk_up_dlkm.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "q6_dlkm"
+      ],
+      "modules_dep_depends": [
+        "q6_dlkm",
+        "apr_dlkm",
+        "q6_notifier_dlkm",
+        "q6_pdr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "modules_load_position": 17,
+      "name": "audio_ext_clk_up_dlkm",
+      "role": "Audio external-clock component",
+      "sha256": "d654ffe822c9ef3fe13f3657f9d38bcaa198218bfd00b8f4b46123ee75356d9f",
+      "size_bytes": 20496,
+      "source_hint": "lib/modules/audio_ext_clk_up_dlkm.ko"
+    },
+    {
+      "depends": [],
+      "destination": "/vendor/lib/modules/cdc-acm.ko",
+      "filename": "cdc-acm.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [],
+      "modules_dep_depends": [],
+      "modules_load_position": 11,
+      "name": "cdc_acm",
+      "role": "USB ACM serial; optional accessory/debug devices",
+      "sha256": "219149cff4c5ce8c51638cffc0690fb25cf9682118791641b29cad0ae8740dc6",
+      "size_bytes": 62680,
+      "source_hint": "lib/modules/cdc-acm.ko"
+    },
+    {
+      "depends": [
+        "mii",
+        "usbnet"
+      ],
+      "destination": "/vendor/lib/modules/cdc_ether.ko",
+      "filename": "cdc_ether.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": false,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "usbnet"
+      ],
+      "modules_dep_depends": [
+        "usbnet",
+        "mii"
+      ],
+      "modules_load_position": 0,
+      "name": "cdc_ether",
+      "role": "CDC Ethernet USB adapter driver",
+      "sha256": "b903bdac48a739df6c480ee72abef61f7a41fa5682a8066cc2e3701f396be9ee",
+      "size_bytes": 22912,
+      "source_hint": "lib/modules/cdc_ether.ko"
+    },
+    {
+      "depends": [
+        "mii",
+        "usbnet"
+      ],
+      "destination": "/vendor/lib/modules/cdc_ncm.ko",
+      "filename": "cdc_ncm.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": false,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "usbnet"
+      ],
+      "modules_dep_depends": [
+        "usbnet",
+        "mii"
+      ],
+      "modules_load_position": 2,
+      "name": "cdc_ncm",
+      "role": "CDC NCM USB adapter driver",
+      "sha256": "618208586723a0a08eb50085220a4c950378e5baa80806161d0f7d75e6136274",
+      "size_bytes": 47816,
+      "source_hint": "lib/modules/cdc_ncm.ko"
+    },
+    {
+      "depends": [
+        "mii",
+        "usbnet"
+      ],
+      "destination": "/vendor/lib/modules/cdc_subset.ko",
+      "filename": "cdc_subset.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": false,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "usbnet"
+      ],
+      "modules_dep_depends": [
+        "usbnet",
+        "mii"
+      ],
+      "modules_load_position": 1,
+      "name": "cdc_subset",
+      "role": "CDC subset USB adapter driver",
+      "sha256": "f672f60588f73074e6f4a6c202e5651eb675f0db94b54cbc63cf6034f0526cdc",
+      "size_bytes": 8480,
+      "source_hint": "lib/modules/cdc_subset.ko"
+    },
+    {
+      "depends": [],
+      "destination": "/vendor/lib/modules/hdmi_dlkm.ko",
+      "filename": "hdmi_dlkm.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [],
+      "modules_dep_depends": [],
+      "modules_load_position": 16,
+      "name": "hdmi_dlkm",
+      "role": "HDMI/external-display audio support; not the headset panel driver",
+      "sha256": "a450136638c0b9a5b47b352f3385e86e22e7f953ed1305c8c8d49566ede872e3",
+      "size_bytes": 27792,
+      "source_hint": "lib/modules/hdmi_dlkm.ko"
+    },
+    {
+      "depends": [],
+      "destination": "/vendor/lib/modules/llcc_perfmon.ko",
+      "filename": "llcc_perfmon.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [],
+      "modules_dep_depends": [],
+      "modules_load_position": 8,
+      "name": "llcc_perfmon",
+      "role": "LLCC performance monitor/debug support",
+      "sha256": "76ecf436e1c8af7167e2275993b605e97c10f8e9f90cd03f1a657fcf1d9afbcb",
+      "size_bytes": 33680,
+      "source_hint": "lib/modules/llcc_perfmon.ko"
+    },
+    {
+      "depends": [
+        "apr_dlkm",
+        "q6_dlkm",
+        "q6_notifier_dlkm",
+        "q6_pdr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "destination": "/vendor/lib/modules/machine_dlkm.ko",
+      "filename": "machine_dlkm.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "q6_dlkm",
+        "snd_event_dlkm"
+      ],
+      "modules_dep_depends": [
+        "q6_dlkm",
+        "apr_dlkm",
+        "q6_notifier_dlkm",
+        "q6_pdr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "modules_load_position": 18,
+      "name": "machine_dlkm",
+      "role": "Hollywood audio machine/card component",
+      "sha256": "91d3c1e5ed0d0600eadee166fb593d020c187146af8ce1291e515f16f9c38c95",
+      "size_bytes": 271664,
+      "source_hint": "lib/modules/machine_dlkm.ko"
+    },
+    {
+      "depends": [],
+      "destination": "/vendor/lib/modules/mii.ko",
+      "filename": "mii.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [],
+      "modules_dep_depends": [],
+      "modules_load_position": 7,
+      "name": "mii",
+      "role": "MII helper dependency for USB Ethernet modules",
+      "sha256": "408c2237cd073076fe0fbab536ab2c8fe68921e9398425d5c26d209f2c0f7edc",
+      "size_bytes": 12600,
+      "source_hint": "lib/modules/mii.ko"
+    },
+    {
+      "depends": [
+        "q6_notifier_dlkm",
+        "q6_pdr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "destination": "/vendor/lib/modules/pinctrl_lpi_dlkm.ko",
+      "filename": "pinctrl_lpi_dlkm.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": false,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "snd_event_dlkm",
+        "q6_notifier_dlkm"
+      ],
+      "modules_dep_depends": [
+        "q6_notifier_dlkm",
+        "q6_pdr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "modules_load_position": 25,
+      "name": "pinctrl_lpi_dlkm",
+      "role": "Low-power audio pin control",
+      "sha256": "51fd32d78f5d7c6198554281cacc6423921a132d9db969ca9ccbac17e999f758",
+      "size_bytes": 28800,
+      "source_hint": "lib/modules/pinctrl_lpi_dlkm.ko"
+    },
+    {
+      "depends": [
+        "apr_dlkm",
+        "q6_dlkm",
+        "q6_notifier_dlkm",
+        "q6_pdr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "destination": "/vendor/lib/modules/platform_dlkm.ko",
+      "filename": "platform_dlkm.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "q6_dlkm",
+        "apr_dlkm"
+      ],
+      "modules_dep_depends": [
+        "q6_dlkm",
+        "apr_dlkm",
+        "q6_notifier_dlkm",
+        "q6_pdr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "modules_load_position": 19,
+      "name": "platform_dlkm",
+      "role": "Qualcomm audio platform/AFE component",
+      "sha256": "7306c5d5b3a78af8b5f2009b5021383ec351f152e6b91f69d55e18062eb9953e",
+      "size_bytes": 3104968,
+      "source_hint": "lib/modules/platform_dlkm.ko"
+    },
+    {
+      "depends": [],
+      "destination": "/vendor/lib/modules/powerstate_mgr.ko",
+      "filename": "powerstate_mgr.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [],
+      "modules_dep_depends": [],
+      "modules_load_position": 10,
+      "name": "powerstate_mgr",
+      "role": "Meta power-state manager; relevant to tracking/power-gate coordination",
+      "sha256": "d236c78a521488e542abcbd89a3926e2c89a5a0dd9abe930e07b4a7fc95efc0e",
+      "size_bytes": 8976,
+      "source_hint": "lib/modules/powerstate_mgr.ko"
+    },
+    {
+      "depends": [
+        "apr_dlkm",
+        "q6_notifier_dlkm",
+        "q6_pdr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "destination": "/vendor/lib/modules/q6_dlkm.ko",
+      "filename": "q6_dlkm.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "q6_notifier_dlkm",
+        "apr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "modules_dep_depends": [
+        "apr_dlkm",
+        "q6_notifier_dlkm",
+        "q6_pdr_dlkm",
+        "snd_event_dlkm"
+      ],
+      "modules_load_position": 23,
+      "name": "q6_dlkm",
+      "role": "Qualcomm Q6 audio DSP core; internal audio dependency",
+      "sha256": "67c6a2773bff61869ca0b7d6afff99bf6314e930a1fa4a9f7c41a85d6129a588",
+      "size_bytes": 1107672,
+      "source_hint": "lib/modules/q6_dlkm.ko"
+    },
+    {
+      "depends": [
+        "q6_pdr_dlkm"
+      ],
+      "destination": "/vendor/lib/modules/q6_notifier_dlkm.ko",
+      "filename": "q6_notifier_dlkm.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "q6_pdr_dlkm"
+      ],
+      "modules_dep_depends": [
+        "q6_pdr_dlkm"
+      ],
+      "modules_load_position": 20,
+      "name": "q6_notifier_dlkm",
+      "role": "Qualcomm audio subsystem notifier; internal audio dependency",
+      "sha256": "3504f2f9e97ce49e5ae95b51bc6a1a1390c3b70d0998c11dbfab8de1a2834d3a",
+      "size_bytes": 23040,
+      "source_hint": "lib/modules/q6_notifier_dlkm.ko"
+    },
+    {
+      "depends": [],
+      "destination": "/vendor/lib/modules/q6_pdr_dlkm.ko",
+      "filename": "q6_pdr_dlkm.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [],
+      "modules_dep_depends": [],
+      "modules_load_position": 21,
+      "name": "q6_pdr_dlkm",
+      "role": "Qualcomm audio protection-domain restart; internal audio dependency",
+      "sha256": "fe5d82924706646dc5223f2da74d5d9d9885f8765721b7bfce1730566c0c8d0d",
+      "size_bytes": 10512,
+      "source_hint": "lib/modules/q6_pdr_dlkm.ko"
+    },
+    {
+      "depends": [
+        "mii"
+      ],
+      "destination": "/vendor/lib/modules/r8152.ko",
+      "filename": "r8152.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": false,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "mii"
+      ],
+      "modules_dep_depends": [
+        "mii"
+      ],
+      "modules_load_position": 6,
+      "name": "r8152",
+      "role": "Realtek RTL8152/RTL8153 USB Ethernet adapter",
+      "sha256": "fb6844eee1344c924d61c0302339d065031e785eefee24ba52b8328995567c9c",
+      "size_bytes": 147128,
+      "source_hint": "lib/modules/r8152.ko"
+    },
+    {
+      "depends": [
+        "cdc_ether",
+        "mii",
+        "usbnet"
+      ],
+      "destination": "/vendor/lib/modules/rndis_host.ko",
+      "filename": "rndis_host.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": false,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "usbnet",
+        "cdc_ether"
+      ],
+      "modules_dep_depends": [
+        "cdc_ether",
+        "usbnet",
+        "mii"
+      ],
+      "modules_load_position": 4,
+      "name": "rndis_host",
+      "role": "RNDIS USB host adapter driver",
+      "sha256": "1a8123184856c2e6847a5fd643d31e537ebf80ea18f90f97d08825310727982e",
+      "size_bytes": 19056,
+      "source_hint": "lib/modules/rndis_host.ko"
+    },
+    {
+      "depends": [],
+      "destination": "/vendor/lib/modules/rtl8150.ko",
+      "filename": "rtl8150.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": false,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [],
+      "modules_dep_depends": [],
+      "modules_load_position": 3,
+      "name": "rtl8150",
+      "role": "Realtek RTL8150 USB Ethernet adapter",
+      "sha256": "8eed8ce377f3ee35d5c04b5b79dddede12bd21437e04b6d94e8bdbfefe6bfd82",
+      "size_bytes": 29504,
+      "source_hint": "lib/modules/rtl8150.ko"
+    },
+    {
+      "depends": [
+        "snd-usbmidi-lib"
+      ],
+      "destination": "/vendor/lib/modules/snd-usb-audio.ko",
+      "filename": "snd-usb-audio.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "snd-usbmidi-lib"
+      ],
+      "modules_dep_depends": [
+        "snd-usbmidi-lib"
+      ],
+      "modules_load_position": 14,
+      "name": "snd_usb_audio",
+      "role": "USB audio class support; optional USB/PCVR audio",
+      "sha256": "d70eca418c3b6a4743416922e6bca83eed85d989a9765646a4ae30b184cbc104",
+      "size_bytes": 437480,
+      "source_hint": "lib/modules/snd-usb-audio.ko"
+    },
+    {
+      "depends": [],
+      "destination": "/vendor/lib/modules/snd-usbmidi-lib.ko",
+      "filename": "snd-usbmidi-lib.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [],
+      "modules_dep_depends": [],
+      "modules_load_position": 13,
+      "name": "snd_usbmidi_lib",
+      "role": "USB MIDI helper dependency",
+      "sha256": "478aa354fe5c6aefa17fac22d3574b22b5b3afa7dd81b6ab7899b5dd8174a4b2",
+      "size_bytes": 49136,
+      "source_hint": "lib/modules/snd-usbmidi-lib.ko"
+    },
+    {
+      "depends": [],
+      "destination": "/vendor/lib/modules/snd_event_dlkm.ko",
+      "filename": "snd_event_dlkm.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [],
+      "modules_dep_depends": [],
+      "modules_load_position": 24,
+      "name": "snd_event_dlkm",
+      "role": "Audio event bridge; internal audio dependency",
+      "sha256": "a9c09d0418cfd44e8607c2c36d7e677bdcff52048a2be9a64dd0428cc20967f2",
+      "size_bytes": 15104,
+      "source_hint": "lib/modules/snd_event_dlkm.ko"
+    },
+    {
+      "depends": [],
+      "destination": "/vendor/lib/modules/stub_dlkm.ko",
+      "filename": "stub_dlkm.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [],
+      "modules_dep_depends": [],
+      "modules_load_position": 15,
+      "name": "stub_dlkm",
+      "role": "Qualcomm stub audio component",
+      "sha256": "85cda670230dedd8799e27d44145524653d353b280a6d5e294e87a28e77bbf50",
+      "size_bytes": 7488,
+      "source_hint": "lib/modules/stub_dlkm.ko"
+    },
+    {
+      "depends": [
+        "mii"
+      ],
+      "destination": "/vendor/lib/modules/usbnet.ko",
+      "filename": "usbnet.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": false,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [
+        "mii"
+      ],
+      "modules_dep_depends": [
+        "mii"
+      ],
+      "modules_load_position": 5,
+      "name": "usbnet",
+      "role": "USB Ethernet helper for optional tether/network adapters",
+      "sha256": "2b1ad9b82c8692ab975d1776828b515390f9df26291e0ee124b03815f66a462d",
+      "size_bytes": 66656,
+      "source_hint": "lib/modules/usbnet.ko"
+    },
+    {
+      "depends": [],
+      "destination": "/vendor/lib/modules/usbserial.ko",
+      "filename": "usbserial.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [],
+      "modules_dep_depends": [],
+      "modules_load_position": 12,
+      "name": "usbserial",
+      "role": "USB serial core; optional accessory/debug devices",
+      "sha256": "131d3aeffeb55b7a36802dc3f3dfd33ffdbaec91595e81bfcb9c9def26de6f6f",
+      "size_bytes": 62584,
+      "source_hint": "lib/modules/usbserial.ko"
+    },
+    {
+      "depends": [],
+      "destination": "/vendor/lib/modules/wlan.ko",
+      "filename": "wlan.ko",
+      "firmware_references": [],
+      "firmware_string_candidates": [
+        "WLAN_DEBUG_DFS_NOL : %s: Update OS Ticks for NOL %d MHz / %d MHz",
+        "WLAN_DEBUG_DFS_NOL : %s: new NOL channel %d MHz / %d MHz",
+        "WLAN_DEBUG_DFS_NOL : %s: remove channel=%d/%d MHz from NOL",
+        "WLAN_DEBUG_DFS_NOL : %s: removing channel %d/%dMHz from NOL tstamp=%d",
+        "athsetup.bin",
+        "athwlan.bin",
+        "drivers/staging/qcacld-3.0/cmn/umac/cmn_services/mgmt_txrx/core/src/wlan_mgmt_txrx_main.c",
+        "drivers/staging/qcacld-3.0/cmn/wlan_cfg/wlan_cfg.c",
+        "epping.bin",
+        "fakeboar.bin",
+        "otp.bin",
+        "utf.bin",
+        "wlan/qca-qdf:online",
+        "wlan/qca_cld/WCNSS_qcom_cfg.ini",
+        "wlan/qca_cld/wlan_mac.bin"
+      ],
+      "load_observed": true,
+      "load_policy": "replicate stock modules.load/init policy",
+      "modinfo_depends": [],
+      "modules_dep_depends": [],
+      "modules_load_position": 9,
+      "name": "wlan",
+      "role": "QCA6390 Wi-Fi; networking-critical once vendor WLAN is enabled",
+      "sha256": "7207f8e2f0c62e50e60adb9e5d42306032fbd532cfc11541facd7e26100872bd",
+      "size_bytes": 6631824,
+      "source_hint": "lib/modules/wlan.ko"
+    }
+  ],
+  "schema_version": 1,
+  "source_policy": "Copy exact files from the authorized vendor.img or local vendor_ko source into ignored local staging. Never add .ko payloads to git.",
+  "stock_vermagic": [
+    "4.19.325-cip132-st16-g023a62479ec4 SMP preempt mod_unload modversions aarch64"
+  ],
+  "target": "hollywood / SM8250 kona / Linux 4.19.325"
+}

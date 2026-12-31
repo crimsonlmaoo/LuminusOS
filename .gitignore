@@ -1,0 +1,43 @@
+*.img
+*.raw
+*.bin
+*.tgz
+*.tar
+__pycache__/
+*.pyc
+build_tmp/
+.venv/
+
+# local-only brief (never commit)
+fork.md
+/src/fork.md
+
+# HZOS local artifacts: downloaded OTAs, extracted partitions, built images/APKs, blobs
+/artifacts/
+/out/
+/build/
+/ota/downloads/
+/ota/extracted/
+/ota/work/
+/ota/out/
+*.img.gz
+*.img.xz
+*.payload
+payload.bin
+*.part
+*.aria2
+*.apk
+*.apex
+*.so
+.vscode/
+.idea/
+
+# Proprietary blobs pulled from the headset/OTA (local-only)
+/vendor/*/*/proprietary/
+/vendor/*/*/*.mk.tmp
+
+# Generated outputs and review-gated headset captures
+**/build/
+*.zip
+/evidence/*
+!/evidence/README.md

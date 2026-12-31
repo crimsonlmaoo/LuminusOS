@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     SPDX-FileCopyrightText: The HZOS Project
+     SPDX-License-Identifier: Apache-2.0
+
+     Local manifest for LuminusOS, on top of LineageOS 21 (or 22.2). Copy it to
+     .repo/local_manifests/hzos.xml. LineageOS and AOSP themselves come from the
+     LineageOS manifest given to "repo init". See README.md.
+-->
+<manifest>
+
+  <!-- Public LuminusOS source repository; replace the owner if using a different fork. -->
+  <remote  name="luminus"
+           fetch="https://github.com/crimsonlmaoo/" />
+
+  <remote  name="meta-oss"
+           fetch="https://github.com/" />
+
+  <!-- LuminusOS keeps all of its Android components in one repository. Each split/* branch has
+       the history of one directory and is created by make-splits.sh. -->
+  <project path="device/meta/hollywood" name="LuminusOS" remote="luminus" revision="refs/heads/split/device_meta_hollywood" />
+  <project path="vendor/meta/hollywood" name="LuminusOS" remote="luminus" revision="refs/heads/split/vendor_meta_hollywood" />
+  <project path="hzos/horizon" name="LuminusOS" remote="luminus" revision="refs/heads/split/horizon" />
+  <project path="hzos/identity" name="LuminusOS" remote="luminus" revision="refs/heads/split/identity" />
+  <project path="hzos/ui/hzos-shell" name="LuminusOS" remote="luminus" revision="refs/heads/split/ui_hzos_shell" />
+
+  <!-- Meta's kernel source, from branch oculus-quest2-kernel-master. The pinned
+       commit is "Oculus Quest 2 kernel project build: 5237196.1410.150", which is
+       stock build 52371960014100150. The modules in the stock vendor image only
+       load on a matching kernel, so update this together with the stock build. -->
+  <!-- Path kernel/qcom/kona is required by Meta's audio techpack symlinks (core.h). -->
+  <project path="kernel/qcom/kona" name="facebookincubator/oculus-linux-kernel" remote="meta-oss" revision="dba8278b20c9b22d8e90db5ce03825fb6238e4d2" upstream="refs/heads/oculus-quest2-kernel-master" clone-depth="1" />
+
+</manifest>

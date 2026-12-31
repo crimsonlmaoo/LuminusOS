@@ -1,0 +1,11 @@
+# Vendor policy for HZOS_VENDOR_MODE=blobs only. A stock vendor image brings its
+# own policy, whose type names may differ from the ones used here.
+
+# Devices
+/dev/syncboss.*                                                              u:object_r:syncboss_device:s0
+
+# Sensors
+/(odm|vendor/odm)/bin/hw/vendor\.oculus\.hardware\.sensors@1\.0-service      u:object_r:hal_sensors_hollywood_exec:s0
+
+# Tracking
+/(odm|vendor/odm)/bin/trackingservice                                        u:object_r:trackingservice_exec:s0

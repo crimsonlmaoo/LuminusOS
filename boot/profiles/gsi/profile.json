@@ -1,0 +1,25 @@
+{
+  "description": "LineageOS 21 GSI on the stock vendor image (legacy v130 behaviour)",
+  "overlay": [
+    "gsi/overlay.cfg",
+    "common/vendor.cfg",
+    "common/services.cfg"
+  ],
+  "payload": {
+    "empty-vintf.xml": "profile:common/empty-vintf.xml",
+    "libmetalogshim.so": "build:libmetalogshim",
+    "apexd.rc": "repo:src/assets/claude-apexd.rc",
+    "usb-up.sh": "repo:src/assets/claude-usb-up.sh",
+    "apex-setup": "build:apex-setup",
+    "system_ext_sepolicy.cil": "donor:claude-gsi-system_ext.cil",
+    "plat_pub_versioned.cil": "donor:claude-vendor-plat-pub.cil",
+    "vendor_sepolicy.cil": "donor:claude-vendor-sepolicy.cil",
+    "libfmq.so": "donor:claude-libfmq-stock.so",
+    "trackingservice": "donor:claude-trackingservice-patched"
+  },
+  "cmdline_add": [
+    "enforcing=0",
+    "androidboot.selinux=permissive",
+    "audit=0"
+  ]
+}

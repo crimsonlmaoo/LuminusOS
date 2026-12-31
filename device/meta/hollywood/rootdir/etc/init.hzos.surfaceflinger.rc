@@ -1,0 +1,15 @@
+# The stock /vendor/etc/init/hw/init.kona.rc redefines surfaceflinger with
+# "override". init reads /system_ext/etc/init after it, so this puts the AOSP
+# definition back. Keep the options in sync with
+# frameworks/native/services/surfaceflinger/surfaceflinger.rc.
+service surfaceflinger /system/bin/surfaceflinger
+    override
+    class core animation
+    user system
+    group graphics drmrpc readproc
+    capabilities SYS_NICE
+    onrestart restart --only-if-running zygote
+    task_profiles HighPerformance
+    socket pdx/system/vr/display/client     stream 0666 system graphics u:object_r:pdx_display_client_endpoint_socket:s0
+    socket pdx/system/vr/display/manager    stream 0666 system graphics u:object_r:pdx_display_manager_endpoint_socket:s0
+    socket pdx/system/vr/display/vsync      stream 0666 system graphics u:object_r:pdx_display_vsync_endpoint_socket:s0

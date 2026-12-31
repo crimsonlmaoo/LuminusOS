@@ -1,0 +1,9 @@
+//
+// SPDX-FileCopyrightText: The HZOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// The modules are generated to proprietary/Android.bp, which is not tracked. It is
+// part of this namespace, so its names cannot clash with modules built from source.
+soong_namespace {
+}

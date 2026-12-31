@@ -1,0 +1,46 @@
+//
+// SPDX-FileCopyrightText: The HZOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Installed by stock_vendor_compat.mk, on top of the stock vendor image
+prebuilt_etc {
+    name: "init.hzos.surfaceflinger.rc",
+    src: "etc/init.hzos.surfaceflinger.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}
+
+// Only installed with HZOS_VENDOR_MODE=blobs
+prebuilt_etc {
+    name: "fstab.hollywood",
+    src: "etc/fstab.hollywood",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "fstab.persist",
+    src: "etc/fstab.persist",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.hollywood.rc",
+    src: "etc/init.hollywood.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.hollywood.usb.rc",
+    src: "etc/init.hollywood.usb.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "ueventd.hollywood.rc",
+    src: "etc/ueventd.hollywood.rc",
+    filename: "ueventd.rc",
+    vendor: true,
+}

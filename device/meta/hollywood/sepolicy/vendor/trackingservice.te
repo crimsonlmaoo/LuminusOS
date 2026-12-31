@@ -1,0 +1,11 @@
+type trackingservice, domain;
+type trackingservice_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(trackingservice)
+
+hal_client_domain(trackingservice, hal_sensors)
+
+allow trackingservice syncboss_device:chr_file rw_file_perms;
+
+# TODO: camera access and the oculus.internal.* binder services it publishes. Add
+# these from recorded denials, not from guesses.

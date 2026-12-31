@@ -1,0 +1,16 @@
+# TEMPLATE FRAGMENT ONLY. Review and merge in the device policy after checking
+# service_manager labels and exact ownership. These rules are not included by
+# this repository scaffold.
+type horizoncompat, domain;
+type horizoncompat_exec, exec_type, system_file_type, file_type;
+init_daemon_domain(horizoncompat)
+binder_use(horizoncompat)
+
+# Give each locally registered alias an exact service_manager_type label.
+# Do not grant broad add_service access to the oculus.internal namespace.
+type horizoncompat_alias_service, service_manager_type;
+add_service(horizoncompat, horizoncompat_alias_service)
+
+# The alias daemon queries the source descriptor and registers the direct
+# Binder handle. Add a narrow binder_call(horizoncompat, <source_domain>) only
+# for each confirmed publisher. Client calls then go directly to that source.

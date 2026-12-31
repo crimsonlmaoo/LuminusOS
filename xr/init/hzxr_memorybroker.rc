@@ -1,0 +1,14 @@
+# Hosts oculus.internal.tracking.IMemoryBrokerService/default (stock system_server normally does this).
+# Started at early-boot so it exists before the vendor trackingservice (class hal) connects its host connection.
+service hzxr_memorybroker /system/system_ext/bin/hzxr_memorybroker
+    class core
+    user root
+    group root system
+
+on early-boot
+    start hzxr_memorybroker
+    # Device-verified 2026-12-30: with this selector true, trackingservice's hand tracking glue registers the
+    # horizonos.perception.handtracking.{IHandTrackingControl,IHandTrackingStreamedOutput,IHandTrackingDiscreteOutput}/default
+    # Binder services at boot (without it only IHandTrackingService/default exists and the runtime's hand-mode
+    # request has no VROS control endpoint). Must be set before trackingservice starts; persist prop.
+    setprop persist.ovr.tracking.handtracking.use_pal true

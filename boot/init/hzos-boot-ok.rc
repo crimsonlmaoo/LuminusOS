@@ -1,0 +1,4 @@
+# Tells the boot shim that the system came up, so that its deadman timer does not reboot the headset.
+# Install to /system_ext/etc/init in HZOS images that are booted with deadman_sec set.
+on property:sys.boot_completed=1
+    write /dev/hzos/boot_ok 1

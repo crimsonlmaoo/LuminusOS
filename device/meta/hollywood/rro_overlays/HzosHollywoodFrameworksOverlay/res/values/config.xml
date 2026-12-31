@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The HZOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+
+    <!-- The panel is fixed to the headset. Rotating with the accelerometer would
+         turn the image inside the lenses whenever the user tilts their head. -->
+    <bool name="config_supportAutoRotation">false</bool>
+    <bool name="config_enableLockScreenRotation">false</bool>
+    <bool name="config_deskDockEnablesAccelerometer">false</bool>
+
+    <!-- Light around the headset says nothing about how bright the panel should
+         be. -->
+    <bool name="config_automatic_brightness_available">false</bool>
+
+    <!-- No telephony. -->
+    <bool name="config_voice_capable">false</bool>
+    <bool name="config_sms_capable">false</bool>
+    <bool name="config_mobile_data_capable">false</bool>
+
+    <!-- Do not light up the panel when the headset is lying around and gets
+         unplugged. -->
+    <bool name="config_unplugTurnsOnScreen">false</bool>
+
+    <!-- 2D apps are shown as windows. -->
+    <bool name="config_freeformWindowManagement">true</bool>
+    <bool name="config_supportsMultiWindow">true</bool>
+
+</resources>

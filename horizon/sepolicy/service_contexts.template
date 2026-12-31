@@ -1,0 +1,5 @@
+# TEMPLATE ONLY. Put one exact context mapping per approved alias into the
+# integrated system_ext service_contexts. Keep the source vendor service's
+# existing label from its vendor service_contexts entry.
+#
+# oculus.internal.example.IService/compat u:object_r:horizoncompat_alias_service:s0

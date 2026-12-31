@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "project": "HZOS UI port",
+  "device": "hollywood",
+  "default_target": "quest2-v71",
+  "targets": [
+    {
+      "id": "quest2-v70",
+      "label": "Quest 2 v70",
+      "status": "unavailable",
+      "build": null,
+      "android_release": null,
+      "notes": "Quest 2 skipped v70: the release went from v69 to v71. Do not block extraction on a Quest 2 v70 OTA."
+    },
+    {
+      "id": "quest2-v71",
+      "label": "Quest 2 v71",
+      "status": "default-fallback",
+      "build": "51203760112800150",
+      "android_release": "12",
+      "notes": "Next archived Quest 2 release after v69; use as the default historical UI reference when its extracted OTA root is supplied."
+    },
+    {
+      "id": "quest2-current-2.10",
+      "label": "Quest 2 current stock 2.10.0",
+      "status": "alternate-current",
+      "build": "52371960014100150",
+      "android_release": "14",
+      "notes": "Current stock source for comparison and present-day device assets. The streamlined Navigator / Theater PTC reference belongs to Horizon OS 2.10, not Quest 2 v70."
+    }
+  ],
+  "routes": {
+    "horizon_compat": "Keep or adapt an authentic stock service behind HorizonCompat. Preserve its normal device credentials and permission boundary.",
+    "overlay": "Use a resource overlay only when target resource names and platform signatures make it valid; otherwise use an HZOS-owned resource or code change.",
+    "reimplement_in_hzos_shell": "Implement the user-facing home or panel behavior in org.hzos.shell without copying Meta APK code or assets.",
+    "aosp_settings": "Route common device configuration to the matching AOSP Settings activity until the system image provides an integrated HZOS settings surface."
+  },
+  "components": [
+    {
+      "id": "hzos-shell-home",
+      "package": "com.oculus.vrshell",
+      "route": "reimplement_in_hzos_shell",
+      "implementation": "org.hzos.shell",
+      "reason": "Home, app launcher, dock, and user-facing panels are clean-room HZOS Shell code. Do not port the stock APK."
+    },
+    {
+      "id": "horizon-runtime",
+      "package": "com.oculus.vrruntimeservice",
+      "route": "horizon_compat",
+      "implementation": "HorizonCompat runtime bridge",
+      "reason": "A real VR runtime and compositor are platform services, not shell UI. Keep device-specific service calls behind the compatibility layer."
+    },
+    {
+      "id": "system-driver",
+      "package": "com.oculus.systemdriver",
+      "route": "horizon_compat",
+      "implementation": "HorizonCompat service adapter",
+      "reason": "The shell may request platform state but must not replace the hardware-facing driver."
+    },
+    {
+      "id": "guardian-service",
+      "package": "com.oculus.vrguardianservice",
+      "route": "horizon_compat",
+      "implementation": "HorizonCompat safety service",
+      "reason": "Guardian and boundary state remain owned by authentic device services; the shell can show a compatible surface after service integration."
+    },
+    {
+      "id": "vr-lockscreen",
+      "package": "com.oculus.os.vrlockscreen",
+      "route": "horizon_compat",
+      "implementation": "platform lockscreen and authentic Gatekeeper integration",
+      "reason": "Lock and authentication policy stay in Android system services and hardware-backed credentials. The shell does not implement or bypass authentication."
+    },
+    {
+      "id": "horizon-account-services",
+      "package": "com.oculus.horizon",
+      "route": "horizon_compat",
+      "implementation": "HorizonCompat account/service bridge",
+      "reason": "Normal user sign-in remains a platform/account flow; no shell token handling or auth spoofing."
+    },
+    {
+      "id": "camera-app-services",
+      "package": "com.oculus.metacam",
+      "route": "horizon_compat",
+      "implementation": "camera service integration; AOSP app surface as fallback",
+      "reason": "Camera HAL access and privacy indicators belong to platform services and permissions."
+    },
+    {
+      "id": "tracking-fidelity",
+      "package": "trackingfidelityservice",
+      "route": "horizon_compat",
+      "implementation": "HorizonCompat tracking and fidelity adapter",
+      "reason": "Expose tracking state through documented system APIs; no direct vendor-memory reads from the shell."
+    },
+    {
+      "id": "aosp-systemui",
+      "package": "com.android.systemui",
+      "route": "overlay",
+      "implementation": "AOSP SystemUI plus HZOS-owned overlays where target resources are stable",
+      "reason": "Keep status, navigation, and permission dialogs with Android. Shell quick panels are an app-level convenience surface until signed platform integration exists."
+    },
+    {
+      "id": "aosp-settings",
+      "package": "com.android.settings",
+      "route": "aosp_settings",
+      "implementation": "AOSP Settings activities launched by HZOS Shell",
+      "reason": "Shell controls open normal Settings pages; privileged radio/display changes are not performed by the app."
+    }
+  ],
+  "asset_policy": {
+    "stage_to_ignored_artifacts": ["bootanimation", "font", "image"],
+    "audio_requires_flag": true,
+    "never_stage_apks_or_native_binaries": true,
+    "destination_default": "artifacts/ui-port/<target>/assets",
+    "note": "Staged files are local analysis inputs only. Check licensing and implementation provenance before including any asset in a distributable image."
+  }
+}

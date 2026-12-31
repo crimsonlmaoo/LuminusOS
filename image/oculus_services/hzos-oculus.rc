@@ -1,0 +1,26 @@
+# HZOS: v71 Oculus services (settingsserver = PreferencesService, vrfocusserver = vrfocus)
+# Binaries live in /system/system_ext/bin so bionic selects the [system] linker namespace
+# (with APEX library paths such as com.android.i18n). Libs are in hzos_oculus/lib64; the
+# preload shim supplies Android 12 libbinder/libaudioclient symbols removed in Android 14
+# and resolves PermissionController::getPackageForPid from /proc/<pid>/cmdline.
+on post-fs-data
+    mkdir /data/oculus 0750 system system
+    mkdir /data/oculus/settings 0750 system system
+    mkdir /data/oculus/preferences 0750 system system
+    chown system system /data/oculus
+    chown system system /data/oculus/settings
+    chown system system /data/oculus/preferences
+
+service hzos_settingsserver /system/system_ext/bin/hzos_settingsserver
+    class core
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /system/system_ext/hzos_oculus/lib64
+    setenv LD_PRELOAD /system/system_ext/hzos_oculus/lib64/libhzos_binder_compat.so
+
+service hzos_vrfocusserver /system/system_ext/bin/hzos_vrfocusserver
+    class late_start
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /system/system_ext/hzos_oculus/lib64
+    setenv LD_PRELOAD /system/system_ext/hzos_oculus/lib64/libhzos_binder_compat.so

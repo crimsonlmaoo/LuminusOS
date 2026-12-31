@@ -1,0 +1,12 @@
+// HZOS Shell — Soong integration for AOSP/LineageOS builds.
+// Mirrors the module proposed in device/meta/hollywood/README.md; the standalone
+// offline Windows build lives in build.py.
+android_app {
+    name: "HzosShell",
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+    sdk_version: "current",
+    min_sdk_version: "29",
+    system_ext_specific: true,
+    certificate: "platform",
+}

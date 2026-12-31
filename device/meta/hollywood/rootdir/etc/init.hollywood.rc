@@ -1,0 +1,34 @@
+# Vendor init for HZOS_VENDOR_MODE=blobs only. With a stock vendor image, the
+# stock init.kona.rc is used instead.
+#
+# This is a minimal skeleton that mounts the partitions. The per-service setup of
+# the stock init.kona.rc (directories, sysfs permissions, firmware and sensor
+# bring-up) still has to be ported before a vendor image built from blobs works.
+
+import /vendor/etc/init/hw/init.hollywood.usb.rc
+
+on init
+    # Needed by the /dev/block/bootdevice paths in fstab.hollywood. UNVERIFIED:
+    # relies on the bootloader passing androidboot.bootdevice.
+    wait /dev/block/platform/soc/${ro.boot.bootdevice}
+    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+
+on fs
+    mount_all /vendor/etc/fstab.hollywood --early
+
+on post-fs
+    mkdir /mnt/vendor/persist 0771 root system
+    mkdir /mnt/vendor/spunvm 0770 system system
+    mount_all /vendor/etc/fstab.persist
+    restorecon_recursive /mnt/vendor/persist
+
+on late-fs
+    # Start the services needed to decrypt /data, then mount it
+    wait_for_prop hwservicemanager.ready true
+    mount_all /vendor/etc/fstab.hollywood --late
+
+on post-fs-data
+    mkdir /data/vendor/sensors 0770 system system
+    mkdir /data/vendor/wifi 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi

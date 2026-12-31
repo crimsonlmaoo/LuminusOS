@@ -1,0 +1,381 @@
+# ld.config.txt - static fallback linker configuration for LineageOS 21 (Android 14) GSI on Quest 2
+#
+# Written by /dev/claude-apex-setup (claude-apex-setup) into /linkerconfig/ld.config.txt,
+# which is /linkerconfig/bootstrap/ld.config.txt in the bootstrap mount namespace and
+# /linkerconfig/default/ld.config.txt in the default mount namespace.
+#
+# Purpose: give bionic linker64 a valid, permissive namespace configuration even when
+# linkerconfig aborts (SIGABRT) or has not run yet. If linkerconfig later succeeds it
+# overwrites this file with the full generated configuration.
+#
+# Format verified against bionic/linker/linker_config.cpp (Android 14):
+#   - all dir.<section> lines must precede the first [section]
+#   - first dir.* whose prefix matches realpath(executable) selects the section
+#   - ${LIB} expands to lib64 (64-bit) / lib (32-bit); search paths are realpath-resolved
+#     and non-existent directories are silently dropped at parse time
+#   - every linked namespace must be in additional.namespaces and have either
+#     .link.<to>.shared_libs or .link.<to>.allow_all_shared_libs = true (never both)
+#
+# Keep lines short of "+=" inside values: bionic splits the first "+=" as append.
+
+# ---------------------------------------------------------------------------
+# Section selection (first matching prefix wins; must precede every [section])
+# ---------------------------------------------------------------------------
+dir.system = /system/bin/
+dir.system = /system/xbin/
+dir.system = /system/system_ext/bin/
+dir.system = /system_ext/bin/
+dir.system = /apex/
+dir.product = /product/bin/
+dir.product = /system/product/bin/
+dir.vendor = /odm/bin/
+dir.vendor = /vendor/bin/
+dir.vendor = /system/vendor/bin/
+dir.vendor = /data/nativetest/odm
+dir.vendor = /data/nativetest64/odm
+dir.vendor = /data/benchmarktest/odm
+dir.vendor = /data/benchmarktest64/odm
+dir.vendor = /data/nativetest/vendor
+dir.vendor = /data/nativetest64/vendor
+dir.vendor = /data/benchmarktest/vendor
+dir.vendor = /data/benchmarktest64/vendor
+dir.unrestricted = /data/nativetest/unrestricted
+dir.unrestricted = /data/nativetest64/unrestricted
+dir.unrestricted = /data/local/tmp
+dir.postinstall = /postinstall
+# Fallback: any other binary (e.g. under /data, /sbin-resolved paths) uses [system]
+dir.system = /data
+
+[system]
+additional.namespaces = sphal,vndk,rs
+
+# "default" namespace for framework / system / APEX binaries.
+# isolated = false: permissive (same as the bionic no-config default namespace),
+# plus every APEX library directory is searchable so APEX-only libraries resolve.
+namespace.default.isolated = false
+namespace.default.visible = true
+# search order: runtime bionic -> runtime -> system -> system_ext -> product -> APEXes -> vndk -> vendor (last resort)
+namespace.default.search.paths = /apex/com.android.runtime/${LIB}/bionic
+namespace.default.search.paths += /apex/com.android.runtime/${LIB}
+namespace.default.search.paths += /system/${LIB}
+namespace.default.search.paths += /system_ext/${LIB}
+namespace.default.search.paths += /system/system_ext/${LIB}
+namespace.default.search.paths += /system/product/${LIB}
+namespace.default.search.paths += /product/${LIB}
+namespace.default.search.paths += /apex/com.android.adbd/${LIB}
+namespace.default.search.paths += /apex/com.android.adservices/${LIB}
+namespace.default.search.paths += /apex/com.android.apex.cts.shim.v1_with_prebuilts/${LIB}
+namespace.default.search.paths += /apex/com.android.appsearch/${LIB}
+namespace.default.search.paths += /apex/com.android.art/${LIB}
+namespace.default.search.paths += /apex/com.android.btservices/${LIB}
+namespace.default.search.paths += /apex/com.android.cellbroadcast/${LIB}
+namespace.default.search.paths += /apex/com.android.compos/${LIB}
+namespace.default.search.paths += /apex/com.android.configinfrastructure/${LIB}
+namespace.default.search.paths += /apex/com.android.conscrypt/${LIB}
+namespace.default.search.paths += /apex/com.android.devicelock/${LIB}
+namespace.default.search.paths += /apex/com.android.extservices/${LIB}
+namespace.default.search.paths += /apex/com.android.healthfitness/${LIB}
+namespace.default.search.paths += /apex/com.android.i18n/${LIB}
+namespace.default.search.paths += /apex/com.android.ipsec/${LIB}
+namespace.default.search.paths += /apex/com.android.media/${LIB}
+namespace.default.search.paths += /apex/com.android.media.swcodec/${LIB}
+namespace.default.search.paths += /apex/com.android.mediaprovider/${LIB}
+namespace.default.search.paths += /apex/com.android.neuralnetworks/${LIB}
+namespace.default.search.paths += /apex/com.android.ondevicepersonalization/${LIB}
+namespace.default.search.paths += /apex/com.android.os.statsd/${LIB}
+namespace.default.search.paths += /apex/com.android.permission/${LIB}
+namespace.default.search.paths += /apex/com.android.resolv/${LIB}
+namespace.default.search.paths += /apex/com.android.rkpd/${LIB}
+namespace.default.search.paths += /apex/com.android.scheduling/${LIB}
+namespace.default.search.paths += /apex/com.android.sdkext/${LIB}
+namespace.default.search.paths += /apex/com.android.tethering/${LIB}
+namespace.default.search.paths += /apex/com.android.tzdata/${LIB}
+namespace.default.search.paths += /apex/com.android.uwb/${LIB}
+namespace.default.search.paths += /apex/com.android.virt/${LIB}
+namespace.default.search.paths += /apex/com.android.wifi/${LIB}
+namespace.default.search.paths += /apex/com.android.vndk.v34/${LIB}
+namespace.default.search.paths += /apex/com.android.vndk.${VNDK_APEX_VER}/${LIB}
+namespace.default.search.paths += /odm/${LIB}
+namespace.default.search.paths += /odm/${LIB}/hw
+namespace.default.search.paths += /odm/${LIB}/egl
+namespace.default.search.paths += /vendor/${LIB}
+namespace.default.search.paths += /vendor/${LIB}/hw
+namespace.default.search.paths += /vendor/${LIB}/egl
+namespace.default.search.paths += /system/vendor/${LIB}
+namespace.default.search.paths += /system/vendor/${LIB}/hw
+namespace.default.search.paths += /system/vendor/${LIB}/egl
+# permitted.paths are advisory while isolated = false; kept so the block is ready if
+# isolated is ever flipped to true.
+namespace.default.permitted.paths = /system/${LIB}/drm
+namespace.default.permitted.paths += /system/${LIB}/extractors
+namespace.default.permitted.paths += /system/${LIB}/hw
+namespace.default.permitted.paths += /system/${LIB}/bootstrap
+namespace.default.permitted.paths += /system/framework
+namespace.default.permitted.paths += /system/app
+namespace.default.permitted.paths += /system/priv-app
+namespace.default.permitted.paths += /system_ext/${LIB}
+namespace.default.permitted.paths += /system_ext/framework
+namespace.default.permitted.paths += /system_ext/app
+namespace.default.permitted.paths += /system_ext/priv-app
+namespace.default.permitted.paths += /product/${LIB}
+namespace.default.permitted.paths += /product/framework
+namespace.default.permitted.paths += /product/app
+namespace.default.permitted.paths += /product/priv-app
+namespace.default.permitted.paths += /vendor/framework
+namespace.default.permitted.paths += /vendor/app
+namespace.default.permitted.paths += /vendor/priv-app
+namespace.default.permitted.paths += /odm/framework
+namespace.default.permitted.paths += /odm/app
+namespace.default.permitted.paths += /odm/priv-app
+namespace.default.permitted.paths += /oem/app
+namespace.default.permitted.paths += /apex
+namespace.default.permitted.paths += /data
+namespace.default.permitted.paths += /mnt/expand
+
+# "sphal" namespace: exported for vendor EGL/GLES/Vulkan/HAL drivers (libEGL, SurfaceFlinger,
+# media/camera code call android_get_exported_namespace("sphal") + android_dlopen_ext).
+namespace.sphal.isolated = true
+namespace.sphal.visible = true
+namespace.sphal.search.paths = /odm/${LIB}
+namespace.sphal.search.paths += /odm/${LIB}/hw
+namespace.sphal.search.paths += /odm/${LIB}/egl
+namespace.sphal.search.paths += /vendor/${LIB}
+namespace.sphal.search.paths += /vendor/${LIB}/hw
+namespace.sphal.search.paths += /vendor/${LIB}/egl
+namespace.sphal.search.paths += /system/vendor/${LIB}
+namespace.sphal.search.paths += /system/vendor/${LIB}/hw
+namespace.sphal.search.paths += /system/vendor/${LIB}/egl
+namespace.sphal.search.paths += /apex/com.android.vndk.${VNDK_APEX_VER}/${LIB}
+namespace.sphal.search.paths += /apex/com.android.vndk.v34/${LIB}
+namespace.sphal.permitted.paths = /odm
+namespace.sphal.permitted.paths += /vendor
+namespace.sphal.permitted.paths += /system/vendor
+namespace.sphal.permitted.paths += /apex
+namespace.sphal.links = default
+namespace.sphal.link.default.allow_all_shared_libs = true
+
+# "vndk" namespace: exported VNDK view (VNDK / VNDK-SP libraries).
+namespace.vndk.isolated = true
+namespace.vndk.visible = true
+namespace.vndk.search.paths = /odm/${LIB}/vndk-sp
+namespace.vndk.search.paths += /odm/${LIB}/vndk
+namespace.vndk.search.paths += /vendor/${LIB}/vndk-sp
+namespace.vndk.search.paths += /vendor/${LIB}/vndk
+namespace.vndk.search.paths += /apex/com.android.vndk.${VNDK_APEX_VER}/${LIB}
+namespace.vndk.search.paths += /apex/com.android.vndk.v34/${LIB}
+namespace.vndk.search.paths += /odm/${LIB}
+namespace.vndk.search.paths += /vendor/${LIB}
+namespace.vndk.permitted.paths = /odm
+namespace.vndk.permitted.paths += /vendor
+namespace.vndk.permitted.paths += /system/vendor
+namespace.vndk.permitted.paths += /apex
+namespace.vndk.links = default
+namespace.vndk.link.default.allow_all_shared_libs = true
+
+# "rs" namespace: renderscript (libRS_internal.so etc.); tiny, exported for parity with AOSP.
+namespace.rs.isolated = true
+namespace.rs.visible = true
+namespace.rs.search.paths = /odm/${LIB}/vndk-sp
+namespace.rs.search.paths += /vendor/${LIB}/vndk-sp
+namespace.rs.search.paths += /apex/com.android.vndk.${VNDK_APEX_VER}/${LIB}
+namespace.rs.search.paths += /apex/com.android.vndk.v34/${LIB}
+namespace.rs.search.paths += /odm/${LIB}
+namespace.rs.search.paths += /vendor/${LIB}
+namespace.rs.permitted.paths = /odm
+namespace.rs.permitted.paths += /vendor
+namespace.rs.permitted.paths += /system/vendor
+namespace.rs.permitted.paths += /apex
+namespace.rs.permitted.paths += /data
+namespace.rs.links = default
+namespace.rs.link.default.allow_all_shared_libs = true
+
+[vendor]
+# Vendor / odm binaries: vendor, odm and VNDK libraries take priority over system libs.
+namespace.default.isolated = false
+namespace.default.visible = true
+namespace.default.search.paths = /odm/${LIB}
+namespace.default.search.paths += /odm/${LIB}/hw
+namespace.default.search.paths += /odm/${LIB}/egl
+namespace.default.search.paths += /vendor/${LIB}
+namespace.default.search.paths += /vendor/${LIB}/hw
+namespace.default.search.paths += /vendor/${LIB}/egl
+namespace.default.search.paths += /system/vendor/${LIB}
+namespace.default.search.paths += /system/vendor/${LIB}/hw
+namespace.default.search.paths += /system/vendor/${LIB}/egl
+namespace.default.search.paths += /apex/com.android.vndk.${VNDK_APEX_VER}/${LIB}
+namespace.default.search.paths += /apex/com.android.vndk.v34/${LIB}
+namespace.default.search.paths += /apex/com.android.runtime/${LIB}/bionic
+namespace.default.search.paths += /apex/com.android.runtime/${LIB}
+namespace.default.search.paths += /system/${LIB}
+namespace.default.search.paths += /system_ext/${LIB}
+namespace.default.search.paths += /system/system_ext/${LIB}
+namespace.default.search.paths += /system/product/${LIB}
+namespace.default.search.paths += /product/${LIB}
+namespace.default.search.paths += /apex/com.android.adbd/${LIB}
+namespace.default.search.paths += /apex/com.android.adservices/${LIB}
+namespace.default.search.paths += /apex/com.android.apex.cts.shim.v1_with_prebuilts/${LIB}
+namespace.default.search.paths += /apex/com.android.appsearch/${LIB}
+namespace.default.search.paths += /apex/com.android.art/${LIB}
+namespace.default.search.paths += /apex/com.android.btservices/${LIB}
+namespace.default.search.paths += /apex/com.android.cellbroadcast/${LIB}
+namespace.default.search.paths += /apex/com.android.compos/${LIB}
+namespace.default.search.paths += /apex/com.android.configinfrastructure/${LIB}
+namespace.default.search.paths += /apex/com.android.conscrypt/${LIB}
+namespace.default.search.paths += /apex/com.android.devicelock/${LIB}
+namespace.default.search.paths += /apex/com.android.extservices/${LIB}
+namespace.default.search.paths += /apex/com.android.healthfitness/${LIB}
+namespace.default.search.paths += /apex/com.android.i18n/${LIB}
+namespace.default.search.paths += /apex/com.android.ipsec/${LIB}
+namespace.default.search.paths += /apex/com.android.media/${LIB}
+namespace.default.search.paths += /apex/com.android.media.swcodec/${LIB}
+namespace.default.search.paths += /apex/com.android.mediaprovider/${LIB}
+namespace.default.search.paths += /apex/com.android.neuralnetworks/${LIB}
+namespace.default.search.paths += /apex/com.android.ondevicepersonalization/${LIB}
+namespace.default.search.paths += /apex/com.android.os.statsd/${LIB}
+namespace.default.search.paths += /apex/com.android.permission/${LIB}
+namespace.default.search.paths += /apex/com.android.resolv/${LIB}
+namespace.default.search.paths += /apex/com.android.rkpd/${LIB}
+namespace.default.search.paths += /apex/com.android.scheduling/${LIB}
+namespace.default.search.paths += /apex/com.android.sdkext/${LIB}
+namespace.default.search.paths += /apex/com.android.tethering/${LIB}
+namespace.default.search.paths += /apex/com.android.tzdata/${LIB}
+namespace.default.search.paths += /apex/com.android.uwb/${LIB}
+namespace.default.search.paths += /apex/com.android.virt/${LIB}
+namespace.default.search.paths += /apex/com.android.wifi/${LIB}
+namespace.default.permitted.paths = /odm
+namespace.default.permitted.paths += /vendor
+namespace.default.permitted.paths += /system/vendor
+namespace.default.permitted.paths += /system
+namespace.default.permitted.paths += /apex
+namespace.default.permitted.paths += /data
+
+[product]
+namespace.default.isolated = false
+namespace.default.visible = true
+namespace.default.search.paths = /product/${LIB}
+namespace.default.search.paths += /system/product/${LIB}
+namespace.default.search.paths += /system/${LIB}
+namespace.default.search.paths += /system_ext/${LIB}
+namespace.default.search.paths += /system/system_ext/${LIB}
+namespace.default.search.paths += /apex/com.android.runtime/${LIB}/bionic
+namespace.default.search.paths += /apex/com.android.runtime/${LIB}
+namespace.default.search.paths += /apex/com.android.adbd/${LIB}
+namespace.default.search.paths += /apex/com.android.adservices/${LIB}
+namespace.default.search.paths += /apex/com.android.apex.cts.shim.v1_with_prebuilts/${LIB}
+namespace.default.search.paths += /apex/com.android.appsearch/${LIB}
+namespace.default.search.paths += /apex/com.android.art/${LIB}
+namespace.default.search.paths += /apex/com.android.btservices/${LIB}
+namespace.default.search.paths += /apex/com.android.cellbroadcast/${LIB}
+namespace.default.search.paths += /apex/com.android.compos/${LIB}
+namespace.default.search.paths += /apex/com.android.configinfrastructure/${LIB}
+namespace.default.search.paths += /apex/com.android.conscrypt/${LIB}
+namespace.default.search.paths += /apex/com.android.devicelock/${LIB}
+namespace.default.search.paths += /apex/com.android.extservices/${LIB}
+namespace.default.search.paths += /apex/com.android.healthfitness/${LIB}
+namespace.default.search.paths += /apex/com.android.i18n/${LIB}
+namespace.default.search.paths += /apex/com.android.ipsec/${LIB}
+namespace.default.search.paths += /apex/com.android.media/${LIB}
+namespace.default.search.paths += /apex/com.android.media.swcodec/${LIB}
+namespace.default.search.paths += /apex/com.android.mediaprovider/${LIB}
+namespace.default.search.paths += /apex/com.android.neuralnetworks/${LIB}
+namespace.default.search.paths += /apex/com.android.ondevicepersonalization/${LIB}
+namespace.default.search.paths += /apex/com.android.os.statsd/${LIB}
+namespace.default.search.paths += /apex/com.android.permission/${LIB}
+namespace.default.search.paths += /apex/com.android.resolv/${LIB}
+namespace.default.search.paths += /apex/com.android.rkpd/${LIB}
+namespace.default.search.paths += /apex/com.android.scheduling/${LIB}
+namespace.default.search.paths += /apex/com.android.sdkext/${LIB}
+namespace.default.search.paths += /apex/com.android.tethering/${LIB}
+namespace.default.search.paths += /apex/com.android.tzdata/${LIB}
+namespace.default.search.paths += /apex/com.android.uwb/${LIB}
+namespace.default.search.paths += /apex/com.android.virt/${LIB}
+namespace.default.search.paths += /apex/com.android.wifi/${LIB}
+namespace.default.search.paths += /apex/com.android.vndk.v34/${LIB}
+namespace.default.search.paths += /apex/com.android.vndk.${VNDK_APEX_VER}/${LIB}
+namespace.default.search.paths += /odm/${LIB}
+namespace.default.search.paths += /odm/${LIB}/hw
+namespace.default.search.paths += /odm/${LIB}/egl
+namespace.default.search.paths += /vendor/${LIB}
+namespace.default.search.paths += /vendor/${LIB}/hw
+namespace.default.search.paths += /vendor/${LIB}/egl
+namespace.default.search.paths += /system/vendor/${LIB}
+namespace.default.search.paths += /system/vendor/${LIB}/hw
+namespace.default.search.paths += /system/vendor/${LIB}/egl
+namespace.default.permitted.paths = /product
+namespace.default.permitted.paths += /system/product
+namespace.default.permitted.paths += /system
+namespace.default.permitted.paths += /apex
+namespace.default.permitted.paths += /data
+namespace.default.permitted.paths += /mnt/expand
+
+[unrestricted]
+namespace.default.isolated = false
+namespace.default.visible = true
+namespace.default.search.paths = /apex/com.android.runtime/${LIB}/bionic
+namespace.default.search.paths += /apex/com.android.runtime/${LIB}
+namespace.default.search.paths += /system/${LIB}
+namespace.default.search.paths += /system_ext/${LIB}
+namespace.default.search.paths += /system/system_ext/${LIB}
+namespace.default.search.paths += /system/product/${LIB}
+namespace.default.search.paths += /product/${LIB}
+namespace.default.search.paths += /apex/com.android.adbd/${LIB}
+namespace.default.search.paths += /apex/com.android.adservices/${LIB}
+namespace.default.search.paths += /apex/com.android.apex.cts.shim.v1_with_prebuilts/${LIB}
+namespace.default.search.paths += /apex/com.android.appsearch/${LIB}
+namespace.default.search.paths += /apex/com.android.art/${LIB}
+namespace.default.search.paths += /apex/com.android.btservices/${LIB}
+namespace.default.search.paths += /apex/com.android.cellbroadcast/${LIB}
+namespace.default.search.paths += /apex/com.android.compos/${LIB}
+namespace.default.search.paths += /apex/com.android.configinfrastructure/${LIB}
+namespace.default.search.paths += /apex/com.android.conscrypt/${LIB}
+namespace.default.search.paths += /apex/com.android.devicelock/${LIB}
+namespace.default.search.paths += /apex/com.android.extservices/${LIB}
+namespace.default.search.paths += /apex/com.android.healthfitness/${LIB}
+namespace.default.search.paths += /apex/com.android.i18n/${LIB}
+namespace.default.search.paths += /apex/com.android.ipsec/${LIB}
+namespace.default.search.paths += /apex/com.android.media/${LIB}
+namespace.default.search.paths += /apex/com.android.media.swcodec/${LIB}
+namespace.default.search.paths += /apex/com.android.mediaprovider/${LIB}
+namespace.default.search.paths += /apex/com.android.neuralnetworks/${LIB}
+namespace.default.search.paths += /apex/com.android.ondevicepersonalization/${LIB}
+namespace.default.search.paths += /apex/com.android.os.statsd/${LIB}
+namespace.default.search.paths += /apex/com.android.permission/${LIB}
+namespace.default.search.paths += /apex/com.android.resolv/${LIB}
+namespace.default.search.paths += /apex/com.android.rkpd/${LIB}
+namespace.default.search.paths += /apex/com.android.scheduling/${LIB}
+namespace.default.search.paths += /apex/com.android.sdkext/${LIB}
+namespace.default.search.paths += /apex/com.android.tethering/${LIB}
+namespace.default.search.paths += /apex/com.android.tzdata/${LIB}
+namespace.default.search.paths += /apex/com.android.uwb/${LIB}
+namespace.default.search.paths += /apex/com.android.virt/${LIB}
+namespace.default.search.paths += /apex/com.android.wifi/${LIB}
+namespace.default.search.paths += /apex/com.android.vndk.v34/${LIB}
+namespace.default.search.paths += /apex/com.android.vndk.${VNDK_APEX_VER}/${LIB}
+namespace.default.search.paths += /odm/${LIB}
+namespace.default.search.paths += /odm/${LIB}/hw
+namespace.default.search.paths += /odm/${LIB}/egl
+namespace.default.search.paths += /vendor/${LIB}
+namespace.default.search.paths += /vendor/${LIB}/hw
+namespace.default.search.paths += /vendor/${LIB}/egl
+namespace.default.search.paths += /system/vendor/${LIB}
+namespace.default.search.paths += /system/vendor/${LIB}/hw
+namespace.default.search.paths += /system/vendor/${LIB}/egl
+namespace.default.permitted.paths = /system
+namespace.default.permitted.paths += /system_ext
+namespace.default.permitted.paths += /product
+namespace.default.permitted.paths += /apex
+namespace.default.permitted.paths += /vendor
+namespace.default.permitted.paths += /odm
+namespace.default.permitted.paths += /data
+namespace.default.permitted.paths += /mnt/expand
+
+[postinstall]
+namespace.default.isolated = false
+namespace.default.search.paths = /system/${LIB}
+namespace.default.search.paths += /system_ext/${LIB}
+namespace.default.search.paths += /system/system_ext/${LIB}
+namespace.default.search.paths += /system/product/${LIB}
+namespace.default.search.paths += /product/${LIB}
+namespace.default.search.paths += /apex/com.android.runtime/${LIB}/bionic
+namespace.default.search.paths += /apex/com.android.runtime/${LIB}
+
