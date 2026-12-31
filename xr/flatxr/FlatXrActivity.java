@@ -12,6 +12,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.SurfaceTexture;
 import android.hardware.display.DisplayManager;
 import android.hardware.display.VirtualDisplay;
+import android.media.AudioManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -49,6 +50,8 @@ public final class FlatXrActivity extends Activity {
     private static final int APP_HEIGHT = 800;
     private static final int APP_DENSITY = 200;
     private static final long APP_HOLD_MS = 180L;
+    private static final long XR_VOLUME_DOUBLE_TAP_MS = 280L;
+    private static final long XR_VOLUME_HOLD_MS = 360L;
     private static final int ENVIRONMENT_MAX_WIDTH = 2048;
     private static final int ENVIRONMENT_MAX_HEIGHT = 1024;
     /**
@@ -84,6 +87,11 @@ public final class FlatXrActivity extends Activity {
     private final AppWindow[] appWindows = new AppWindow[MAX_APP_WINDOWS];
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService inputExecutor = Executors.newSingleThreadExecutor();
+    private boolean xrVolumeDown;
+    private boolean xrVolumeHoldStarted;
+    private boolean xrVolumeSecondTap;
+    private Runnable xrVolumeTapTimeout;
+    private Runnable xrVolumeHoldTimeout;
 
     static {
         System.loadLibrary("flatxr");
@@ -121,6 +129,7 @@ public final class FlatXrActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        resetXrVolumeGesture();
         if (active == this) active = null;
         closeAllAppWindows();
         super.onDestroy();
@@ -131,11 +140,83 @@ public final class FlatXrActivity extends Activity {
     static void onShellVolumeKey(boolean down) {
         FlatXrActivity activity = active;
         if (activity == null || !activity.shell) return;
-        activity.runOnUiThread(() -> {
-            Log.i(TAG, down ? "volume down pressed" : "volume down released");
-            if (down) activity.nativeShellKeyDown();
-            else activity.nativeShellKeyUp();
-        });
+        activity.mainHandler.post(() -> activity.handleShellVolumeKey(down));
+    }
+
+    /**
+     * Single short press clicks after the double-tap window; a double short press lowers system volume once.
+     * A hold starts a real pointer press so head movement can drag or scroll content, or move a widget from
+     * its title strip. This keeps one gesture path for the shell display and app-window key filter.
+     */
+    private void handleShellVolumeKey(boolean down) {
+        if (!shell) return;
+        if (down) {
+            if (xrVolumeDown) return;
+            xrVolumeDown = true;
+            xrVolumeHoldStarted = false;
+            xrVolumeSecondTap = xrVolumeTapTimeout != null;
+            if (xrVolumeTapTimeout != null) {
+                mainHandler.removeCallbacks(xrVolumeTapTimeout);
+                xrVolumeTapTimeout = null;
+            }
+            final boolean secondTapCandidate = xrVolumeSecondTap;
+            xrVolumeHoldTimeout = () -> {
+                xrVolumeHoldTimeout = null;
+                if (!xrVolumeDown) return;
+                xrVolumeHoldStarted = true;
+                xrVolumeSecondTap = false;
+                Log.i(TAG, "volume down hold: XR drag/scroll");
+                nativeShellKeyDown();
+            };
+            mainHandler.postDelayed(xrVolumeHoldTimeout, XR_VOLUME_HOLD_MS);
+            Log.i(TAG, secondTapCandidate ? "volume down second press" : "volume down pressed");
+            return;
+        }
+
+        if (!xrVolumeDown) return;
+        xrVolumeDown = false;
+        if (xrVolumeHoldTimeout != null) {
+            mainHandler.removeCallbacks(xrVolumeHoldTimeout);
+            xrVolumeHoldTimeout = null;
+        }
+        if (xrVolumeHoldStarted) {
+            xrVolumeHoldStarted = false;
+            nativeShellKeyUp();
+            Log.i(TAG, "volume down hold released");
+        } else if (xrVolumeSecondTap) {
+            xrVolumeSecondTap = false;
+            lowerSystemVolume();
+        } else {
+            xrVolumeTapTimeout = () -> {
+                xrVolumeTapTimeout = null;
+                if (!shell) return;
+                Log.i(TAG, "single press: gaze click");
+                nativeShellKeyDown();
+                nativeShellKeyUp();
+            };
+            mainHandler.postDelayed(xrVolumeTapTimeout, XR_VOLUME_DOUBLE_TAP_MS);
+        }
+    }
+
+    private void lowerSystemVolume() {
+        AudioManager audio = (AudioManager) getSystemService(AUDIO_SERVICE);
+        if (audio == null) {
+            Log.w(TAG, "double press: AudioManager unavailable");
+            return;
+        }
+        audio.adjustVolume(AudioManager.ADJUST_LOWER, AudioManager.FLAG_SHOW_UI);
+        Log.i(TAG, "double press: system volume down");
+    }
+
+    private void resetXrVolumeGesture() {
+        if (xrVolumeTapTimeout != null) mainHandler.removeCallbacks(xrVolumeTapTimeout);
+        if (xrVolumeHoldTimeout != null) mainHandler.removeCallbacks(xrVolumeHoldTimeout);
+        xrVolumeTapTimeout = null;
+        xrVolumeHoldTimeout = null;
+        if (xrVolumeHoldStarted) nativeShellKeyUp();
+        xrVolumeDown = false;
+        xrVolumeHoldStarted = false;
+        xrVolumeSecondTap = false;
     }
 
     /** Called by {@link WindowCommandReceiver}: window-manager commands from HZOS Shell / adb. */
@@ -163,21 +244,16 @@ public final class FlatXrActivity extends Activity {
         }
     }
 
-    /**
-     * Shell mode: Volume Down is the gaze-cursor button. Press = touch down, hold = keep it down (long press
-     * or drag with the head), release = touch up, two quick presses = double tap. Volume Up is untouched.
-     */
+    /** Fallback key route; the focused shell and global key filter use the same gesture state machine. */
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         if (shell && event.getKeyCode() == KeyEvent.KEYCODE_VOLUME_DOWN) {
             if (event.getAction() == KeyEvent.ACTION_DOWN) {
                 if (event.getRepeatCount() == 0) {
-                    Log.i(TAG, "volume down pressed (shell focused)");
-                    nativeShellKeyDown();
+                    onShellVolumeKey(true);
                 }
             } else if (event.getAction() == KeyEvent.ACTION_UP) {
-                Log.i(TAG, "volume down released (shell focused)");
-                nativeShellKeyUp();
+                onShellVolumeKey(false);
             }
             return true;
         }

@@ -11,7 +11,7 @@
 | Android GSI target | Source tree in progress | Android 14 / LineageOS 21 Quest 2 products and a DSU product definition exist. The complete source build has not been run. No GSI image is included. |
 | Quest 2 kernel | Source and configuration prepared | Uses a pinned revision of [Meta's Quest 2 kernel](https://github.com/facebookincubator/oculus-linux-kernel). The source has built and vendor-module compatibility was checked; it has not been booted as the Luminus GSI kernel. |
 | OpenXR runtime and head pose | Recorded as device-verified in the base project | Uses runtime components that the user must obtain from their own authorized Quest software. The fresh LuminusOS snapshot has not been tested. |
-| XR shell and app windows | Recorded as device-verified in the base project | World-locked panel/dock, gaze pointer and key input, and up to four movable app windows. |
+| XR shell and app windows | Base features recorded as device-verified; Luminus gesture change not built | World-locked panel/dock, head-tracked gaze dot, and up to four movable app windows. Volume Down is mapped in source to single-click, double-press system volume down, and hold-to-drag/scroll. |
 | Luminus Home | Implemented in source; not built | Original dark dashboard with sidebar, greeting, featured app, recent apps, app grid, and a dock. It uses installed app labels/icons and no bundled game art. |
 | 3D environment | Implemented in source; not compiled | Optional procedural room underlay with floor, walls, window, warm lighting, and stereo 6DoF parallax (`debug.luminus.xr.room=1`). |
 | Touch controllers | Not working | Guarded CMS/OVRRemoteService hardware bring-up remains incomplete; OpenXR action sets and controller poses are not wired. |

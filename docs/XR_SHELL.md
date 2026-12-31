@@ -191,7 +191,10 @@ keys, so the focused-activity `dispatchKeyEvent` path is not enough. FlatXr regi
   `source=KEYBOARD`, `policyFlags=0x6b000000` (INJECTED|TRUSTED|...|PASS_TO_USER) and can reach
   the focused shell activity (`volume down pressed (shell focused)`).
 
-### Device verification (Quest 2 1WMHHB66CG1417, one-shot DSU GSI + `hzxr.sh start`)
+### Base-project device evidence (Quest 2 serial omitted, one-shot DSU GSI + `hzxr.sh start`)
+
+The historical observations in this section predate the LuminusOS gesture remapping and do
+not verify its click, double-press volume, or hold-to-scroll behavior.
 
 `test_window_manager.sh` on device, final APK:
 - T1 `am broadcast -n com.hzos.flatxr/.WindowCommandReceiver -a com.hzos.flatxr.action.OPEN_WINDOW
@@ -242,19 +245,15 @@ keys, so the focused-activity `dispatchKeyEvent` path is not enough. FlatXr regi
   quaternion (panel yaw-only, dock yaw * pitch). Nearest hit gives widget UV -> full-frame
   pixel -> dot position (full-frame UV uniform). True stereo cursor on the aimed widget;
   hidden when the ray misses both.
-- **Volume Down** (two entry paths, both ending in `FlatXrActivity.onShellVolumeKey` ->
-  `nativeShellKeyDown/Up`, logged as `FlatXr: volume down pressed` / `volume down released`):
-  normally the global `XrKeyService` accessibility key filter catches it in every XR focus state
-  (see the window-manager section above — this is what makes clicks work while an app window is
-  focused); when the shell activity itself has focus, the focused XR display delivers keys to
-  `XrShellActivity.dispatchKeyEvent` (logs `xr volume down pressed/released`), which consumes
-  `KEYCODE_VOLUME_DOWN` and broadcasts `com.hzos.flatxr.action.SHELL_KEY` to `ShellKeyReceiver`.
-  Pointer actions:
-  - short press = **click** (touch DOWN + UP; same-frame DOWN/UP still emits both);
-  - hold = **press and hold** (DOWN until release; gaze movement sends ACTION_MOVE drag;
-    long press works);
-  - two quick presses = **double tap** (two DOWN+UP pairs);
-  - Volume Up untouched.
+- **Volume Down** (the focused shell route and global `XrKeyService` route share the
+  `FlatXrActivity` gesture state machine):
+  - one short press = **gaze click**, emitted after a 280 ms double-press window;
+  - two short presses within 280 ms = **system volume down once**, with no gaze clicks;
+  - holding for 360 ms starts a pointer press; moving the head then drags or scrolls content;
+    holding on a title strip instead moves that XR widget;
+  - Volume Up remains unchanged.
+  The timing and system-volume mapping are new source changes and have not been built or
+  verified on a headset in this LuminusOS snapshot.
 - **Moving the widgets in XR**: hold Volume Down with the dot on a title strip
   (panel bar or dock handle) — **no touch is sent**; `beginDrag` grabs that widget, and
   while held `updateDrag` intersects the gaze ray with the widget plane (full quaternion
@@ -301,7 +300,10 @@ each run until the full ext4 truncated the file at 12288 bytes mid-line. `hzxr.s
 install` now rebuilds base lines + one HZOS block (awk drops lines whose first token is
 a staged HZOS library); the device file is 53 lines / 1326 bytes.
 
-## Device verification (Quest 2 1WMHHB66CG1417, GSI + `hzxr.sh start`)
+## Base-project device evidence (Quest 2 serial omitted, GSI + `hzxr.sh start`)
+
+The historical observations below describe the earlier HZOS implementation. They do not
+verify the updated LuminusOS click/double-press/hold gesture mapping above.
 
 - Shell launch: `virtual display id: 35 (shell)`, `launched .../.XrShellActivity on
   display 35`, `HzosShell: panes=1 display=1920x1080 panel=Rect(313, 93 - 1606, 901)
