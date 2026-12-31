@@ -1,0 +1,22 @@
+# NON-INSTALLABLE TEMPLATE. These exact vendor services were present in the
+# read-only 5237196 vendor image. Keep the stock declarations and executables;
+# do not start a second Keymaster or Gatekeeper service.
+#
+# Stock vendor init file: android.hardware.keymaster@4.1-service-qti.rc
+#   service vendor.keymaster-4-1 /vendor/bin/hw/android.hardware.keymaster@4.1-service-qti
+#       class early_hal
+#       user system
+#       group system drmrpc
+#
+# Stock vendor init file: android.hardware.gatekeeper@1.0-service-qti.rc
+#   service gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
+#       class early_hal
+#       user system
+#       group system
+#
+# Both stock rc files also react to vendor.keymaster.quickboot. Preserve the
+# original triggers and service behavior during device-tree integration.
+#
+# The vendor image did not expose a Weaver declaration in the inspected
+# manifest/init entries. Check all merged partitions before deciding it is
+# absent. Weaver is optional and must never be declared without real hardware.

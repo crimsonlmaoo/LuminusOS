@@ -1,0 +1,15 @@
+# NON-INSTALLABLE TEMPLATE. Android 14 platform policy already has narrow HAL
+# client relationships in the keystore and gatekeeperd domains. Preserve those
+# rules and the vendor HAL domains when integrating this QTI HIDL stack.
+#
+# Existing platform relationship shapes include:
+#   hal_client_domain(keystore, hal_keymaster)
+#   hal_client_domain(keystore, hal_keymint)
+#   hal_client_domain(gatekeeperd, hal_gatekeeper)
+#
+# Confirm the exact service contexts and domain transitions for:
+#   android.hardware.keymaster@4.1::IKeymasterDevice/default
+#   android.hardware.gatekeeper@1.0::IGatekeeper/default
+# Do not grant HZOS apps direct service_manager/HwBinder access. Apps use the
+# public Android Keystore and credential APIs. Do not give apps TEE device
+# access, direct Gatekeeper calls, PIN/password reads, or vold bypass rules.
