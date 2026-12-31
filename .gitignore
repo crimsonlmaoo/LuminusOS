@@ -1,0 +1,11 @@
+# Extracted from a stock OTA by extract-files.py. Never commit any of this.
+/proprietary/
+*.apex
+*.apk
+*.bin
+*.elf
+*.img
+*.jar
+*.mbn
+*.so
+__pycache__/
