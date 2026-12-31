@@ -1,0 +1,48 @@
+cc_binary {
+    name: "horizon-power-gate",
+    srcs: ["src/power_gate_client.cpp"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    shared_libs: ["libbinder", "libutils"],
+    system_ext_specific: true,
+}
+
+cc_binary {
+    name: "horizoncompat-aliasd",
+    srcs: ["src/service_aliasd.cpp"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    shared_libs: ["libbinder", "liblog", "libutils"],
+    system_ext_specific: true,
+}
+
+cc_binary {
+    name: "horizoncompat-healthd",
+    srcs: ["src/healthd.cpp"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    shared_libs: ["libbinder", "liblog", "libutils"],
+    system_ext_specific: true,
+}
+
+cc_library_static {
+    name: "libhorizon-parfait-unavailable",
+    srcs: ["src/parfait_unavailable.cpp"],
+    export_include_dirs: ["src"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    shared_libs: ["libbinder", "liblog", "libutils"],
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
+    name: "horizoncompat-init-rc",
+    src: "init/horizoncompat.rc",
+    sub_dir: "init",
+    filename: "horizoncompat.rc",
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
+    name: "horizoncompat-service-aliases",
+    src: "config/service-aliases.conf",
+    sub_dir: "horizoncompat",
+    filename: "service-aliases.conf",
+    system_ext_specific: true,
+}

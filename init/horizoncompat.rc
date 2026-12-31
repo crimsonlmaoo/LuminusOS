@@ -1,0 +1,20 @@
+# Installed in system_ext/etc/init. The alias daemon waits for configured
+# publishers, then registers descriptor-checked direct Binder aliases. It never
+# starts or impersonates a vendor HAL.
+service horizoncompat-aliasd /system_ext/bin/horizoncompat-aliasd /system_ext/etc/horizoncompat/service-aliases.conf
+    class hal
+    user system
+    group system
+    disabled
+
+# Read-only monitor. It reports Binder publication changes and never restarts
+# trackingservice or another vendor service.
+service horizoncompat-healthd /system_ext/bin/horizoncompat-healthd
+    class late_start
+    user system
+    group system
+    disabled
+
+on post-fs-data
+    start horizoncompat-aliasd
+    start horizoncompat-healthd
